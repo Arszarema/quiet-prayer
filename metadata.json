@@ -1,0 +1,6 @@
+{
+  "name": "Тихая Молитва (Quiet Prayer)",
+  "description": "Пространство для светлых воспоминаний о родителях и искреннего дуа.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
