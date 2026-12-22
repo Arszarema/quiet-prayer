@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  
+  --color-natural-bg: #F9F6F1;
+  --color-natural-dark: #3A3834;
+  --color-natural-accent: #5A5A40;
+  --color-natural-muted: #8C887F;
+  --color-natural-border: #E8E4DB;
+  --color-natural-divider: #F0EEE9;
+}
+
+body {
+  background-color: var(--color-natural-bg);
+  color: var(--color-natural-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+.markdown-body {
+  line-height: 1.8;
+}
+
+.markdown-body p {
+  margin-bottom: 1.5rem;
+}
+
+.markdown-body h2 {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  margin-bottom: 1.5rem;
+  color: var(--color-natural-accent);
+  font-style: normal;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-natural-border);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-natural-muted);
+}
+
+/* Quill Customization */
+.quill-editor-container .ql-toolbar.ql-snow {
+  border: none !important;
+  border-bottom: 1px solid var(--color-natural-border) !important;
+  padding: 8px 0 !important;
+  margin-bottom: 1rem !important;
+}
+
+.quill-editor-container .ql-container.ql-snow {
+  border: none !important;
+  font-family: var(--font-serif) !important;
+  font-size: 1.125rem !important;
+  font-style: italic !important;
+}
+
+.quill-editor-container .ql-editor {
+  padding: 0 !important;
+  min-height: 300px;
+  line-height: 1.8;
+}
+
+.quill-editor-container .ql-editor p {
+  margin-bottom: 1.5rem;
+}
+
+/* Dark mode / Video mode tweaks for Quill */
+.text-white .ql-editor {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.text-white .ql-toolbar .ql-stroke {
+  stroke: rgba(255, 255, 255, 0.6);
+}
+
+.text-white .ql-toolbar .ql-fill {
+  fill: rgba(255, 255, 255, 0.6);
+}
+
+.text-white .ql-toolbar .ql-picker {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.text-white .ql-toolbar.ql-snow {
+  border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+@media print {
+  header,
+  footer,
+  video,
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  body > div,
+  main {
+    background: #ffffff !important;
+    color: #1f1e1c !important;
+    min-height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+
+  main > section {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .markdown-body,
+  .markdown-body * {
+    color: #1f1e1c !important;
+  }
+}
