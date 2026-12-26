@@ -16,10 +16,9 @@ import { Heart, Stars, Moon, ScrollText, Download, Volume2, VolumeX, Loader2, Sh
 import hijabAvatar from './assets/images/hijab_avatar_back_1797956263640.jpg';
 
 const DEFAULT_MUSIC_URLS = [
-  'https://cdn.pixabay.com/audio/2022/03/10/audio_c8c8a7351b.mp3', // Nature/Relaxing
-  'https://cdn.pixabay.com/audio/2022/01/21/audio_31b3e6a394.mp3', // Lofi/Study
-  'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' // Backup
+  '/nasheed.mp3'
 ];
+
 
 const MUSIC_DB_NAME = 'quiet-prayer-media';
 const MUSIC_DB_VERSION = 2;
@@ -516,6 +515,14 @@ export default function App() {
       }).catch(err => {
         console.warn("Could not play track:", err);
         setIsMusicPlaying(false);
+              const startOnTouch = () => {
+        audio.play().then(() => setIsMusicPlaying(true)).catch(() => {});
+        document.removeEventListener('touchstart', startOnTouch);
+        document.removeEventListener('click', startOnTouch);
+      };
+      document.addEventListener('touchstart', startOnTouch);
+      document.addEventListener('click', startOnTouch);
+      
       });
     } else {
       setIsMusicPlaying(false);
